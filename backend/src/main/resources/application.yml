@@ -1,0 +1,22 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: 8090
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  application:
+    name: lazurde-einvoice-platform
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

@@ -1,0 +1,15 @@
+.tools/
+tmp/
+.env
+.env.*
+!.env.example
+**/target/
+**/node_modules/
+**/dist/
+**/coverage/
+*.log
+*.pem
+*.key
+*.p12
+*.jks
+.DS_Store
