@@ -5,8 +5,7 @@ services:
     plan: free
     dockerfilePath: ./infra/keycloak/Dockerfile
     dockerContext: ./infra/keycloak
-    dockerCommand: start-dev --import-realm
-    healthCheckPath: /health/ready
+    healthCheckPath: /
     envVars:
       - key: KC_BOOTSTRAP_ADMIN_USERNAME
         value: demo-admin
