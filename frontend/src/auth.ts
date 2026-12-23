@@ -1,5 +1,9 @@
 import Keycloak from 'keycloak-js';
-export const identity = new Keycloak({url:'/auth',realm:'lazurde-dev',clientId:'lazurde-dashboard'});
+export const identity = new Keycloak({
+  url: 'https://lazurde-einvoice-demo-keycloak.onrender.com',
+  realm: 'lazurde-dev',
+  clientId: 'lazurde-dashboard'
+});
 let initialization: Promise<boolean> | undefined;
 const redirect=()=>location.origin+(location.pathname==='/dashboard'?'/dashboard':'/workspace');
 export function initializeIdentity() {
