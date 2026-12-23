@@ -1,6 +1,6 @@
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}
-  port: 8090
+  port: ${SERVER_PORT:8090}
   error:
     include-message: never
     include-stacktrace: never
