@@ -3,9 +3,9 @@ services:
     name: lazurde-einvoice-demo-keycloak
     runtime: docker
     plan: free
-    dockerfilePath: ./infra/keycloak/Dockerfile
+    dockerfilePath: ./infra/keycloak/Dockerfile.render
     dockerContext: ./infra/keycloak
-    healthCheckPath: /
+    healthCheckPath: /health/ready
     envVars:
       - key: KC_BOOTSTRAP_ADMIN_USERNAME
         value: demo-admin
@@ -19,12 +19,30 @@ services:
         value: xforwarded
       - key: KC_HEALTH_ENABLED
         value: "true"
+      - key: KC_HTTP_ENABLED
+        value: "true"
+      - key: KC_HTTP_HOST
+        value: "0.0.0.0"
       - key: KC_HTTP_PORT
         value: "10000"
-      - key: JAVA_OPTS_APPEND
-        value: "-Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m"
+      - key: PORT
+        value: "10000"
+      - key: KC_HTTP_MANAGEMENT_HEALTH_ENABLED
+        value: "false"
+      - key: KC_DB
+        value: dev-file
       - key: KC_CACHE
         value: local
+      - key: KC_DB_POOL_INITIAL_SIZE
+        value: "1"
+      - key: KC_DB_POOL_MIN_SIZE
+        value: "1"
+      - key: KC_DB_POOL_MAX_SIZE
+        value: "5"
+      - key: JAVA_OPTS_KC_HEAP
+        value: "-Xms64m -Xmx160m"
+      - key: JAVA_OPTS_APPEND
+        value: "-XX:MaxMetaspaceSize=256m -XX:ReservedCodeCacheSize=48m -XX:ActiveProcessorCount=1"
 
   - type: web
     name: lazurde-einvoice-demo-backend
