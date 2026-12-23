@@ -26,7 +26,7 @@ export default function App() {
   }, [attempt]);
   return <div className={dark ? 'app dark' : 'app'}>
     <aside className="sidebar"><div className="brand">L’AZURDE<span>E-INVOICING PLATFORM</span></div><div className="workspace-label">{t.foundation}</div><div className="nav-active"><span>▦</span> {t.overview}</div><div className="sidebar-bottom"><span className="diamond">◇</span><p>{t.footer}</p><small>v0.1 · DEVELOPMENT</small></div></aside>
-    <main><header><span className="breadcrumb">{t.eyebrow}</span><div className="actions"><button onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}>{t.locale}</button><button aria-label={t.theme} onClick={() => setDark(!dark)}>{dark ? '☀' : '☾'}</button><span className="avatar">L</span></div></header>
+    <main><header><span className="breadcrumb">{t.eyebrow}</span><div className="actions"><a href="/dashboard">Dashboard ↗</a><a href="/workspace">Test workspace ↗</a><button onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}>{t.locale}</button><button aria-label={t.theme} onClick={() => setDark(!dark)}>{dark ? '☀' : '☾'}</button><span className="avatar">L</span></div></header>
     <section className="heading"><div><p className="eyebrow">{t.foundation}</p><h1>{t.overview}</h1><p>{t.subtitle}</p></div><span className="env-badge">DEVELOPMENT</span></section>
     <div className="notice"><span>◇</span>{t.notice}</div>
     <section className="metrics"><article><span>{t.target}</span><strong>121,500</strong><small>KSA 120,000 · UAE 1,500</small></article><article><span>{t.entities}</span><strong>03</strong><small>KSA 2 · UAE 1</small></article><article><span>{t.markets}</span><strong>00</strong><small>{t.connected}</small></article></section>

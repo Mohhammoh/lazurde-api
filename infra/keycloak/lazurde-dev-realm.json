@@ -1,0 +1,23 @@
+{
+  "realm": "lazurde-dev",
+  "enabled": true,
+  "displayName": "L’azurde Development",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "sslRequired": "external",
+  "accessTokenLifespan": 300,
+  "clients": [
+    {
+      "clientId": "lazurde-dashboard",
+      "name": "Lazurde Development Dashboard",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:5173/*", "https://*.trycloudflare.com/*"],
+      "webOrigins": ["http://127.0.0.1:5173", "https://*.trycloudflare.com"],
+      "attributes": {"pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "http://127.0.0.1:5173/*"},
+      "protocolMappers": [{"name":"lazurde-api-audience","protocol":"openid-connect","protocolMapper":"oidc-audience-mapper","config":{"included.custom.audience":"lazurde-api","id.token.claim":"false","access.token.claim":"true"}}]
+    }
+  ]
+}

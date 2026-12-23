@@ -1,0 +1,31 @@
+services:
+  keycloak:
+    build: ./infra/keycloak
+    image: lazurde-keycloak:development
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER:-dev-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD}
+      # Set PUBLIC_KEYCLOAK_HOSTNAME for a public demo tunnel (for example,
+      # https://demo.example.com). Leave unset for local development.
+      KC_HOSTNAME: "${PUBLIC_KEYCLOAK_HOSTNAME:-}"
+      KC_HOSTNAME_STRICT: "false"
+      KC_PROXY_HEADERS: xforwarded
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8180:8080"
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: core
+      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-lazurde}
+      DATABASE_USER: ${POSTGRES_USER:-lazurde}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      OIDC_ISSUER: http://127.0.0.1:8180/realms/lazurde-dev
+      OIDC_JWK_SET_URI: http://keycloak:8080/realms/lazurde-dev/protocol/openid-connect/certs
+    depends_on:
+      keycloak:
+        condition: service_started
+volumes:
+  keycloak-data:

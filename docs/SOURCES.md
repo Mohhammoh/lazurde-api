@@ -16,3 +16,5 @@
 - UAE official portal retrieval at https://mof.gov.ae/en/strategic-partnerships/einvoicing/ failed during initial research. Current MoF/FTA/PINT AE specifications and accreditation list are mandatory Phase 7 inputs; no UAE compliance inference made from vendor advertising.
 
 External sources can change. Record document version, review date and downloaded artifact digest when establishing regulatory test fixtures. Technical research is not regulatory sign-off.
+
+Phase 2 references: https://www.keycloak.org/server/containers (development startup and realm import); https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html (JWT resource-server validation); https://java.testcontainers.org/test_framework_integration/junit_5/ (container test lifecycle). Keycloak 26.8.4 was resolved from the official keycloak/keycloak latest GitHub release; keycloak-js 26.2.5 from npm package metadata.

@@ -1,0 +1,34 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://127.0.0.1:5432/lazurde}
+    username: ${DATABASE_USER:lazurde}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    clean-disabled: true
+security:
+  issuer: ${OIDC_ISSUER:http://127.0.0.1:8180/realms/lazurde-dev}
+  jwk-set-uri: ${OIDC_JWK_SET_URI:http://127.0.0.1:8180/realms/lazurde-dev/protocol/openid-connect/certs}
+  audience: lazurde-api
+logging:
+  level:
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: OFF
+lazurde:
+  simulation:
+    enabled: ${LOCAL_SIMULATION_ENABLED:false}
+    key-directory: ${LOCAL_SIMULATION_KEY_DIRECTORY:}
+    key-password: ${LOCAL_SIMULATION_KEY_PASSWORD:}
+    archive-key: ${LOCAL_SIMULATION_ARCHIVE_KEY:}

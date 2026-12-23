@@ -1,0 +1,25 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+const env=Object.fromEntries(readFileSync('../.env','utf8').split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>{const i=l.indexOf('=');return [l.slice(0,i),l.slice(i+1)];}));
+test('local login, synthetic master data, refresh and logout',async({page})=>{
+  await page.goto('/workspace');
+  await page.getByRole('button',{name:'Sign in with local identity provider'}).click();
+  await page.locator('#username').fill('demo.operator');
+  await page.locator('#password').fill(env.DEV_USER_PASSWORD);
+  await page.locator('#kc-login').click();
+  await expect(page.getByText('Synthetic Operator',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Prepare synthetic test data'}).click();
+  await expect(page.getByRole('option',{name:'Synthetic Saudi Entity · SA'})).toBeAttached();
+  await expect(page.getByText('DEMO — Synthetic Demonstration Branch',{exact:true})).toBeVisible();
+  await expect(page.getByText('DEMO-CUSTOMER — Synthetic Test Customer',{exact:true})).toBeVisible();
+  await page.getByLabel('Source number').fill('BROWSER-DEMO-001');
+  await page.getByLabel('Quantity').fill('2');
+  await page.getByLabel('Unit price (SAR)').fill('100');
+  await page.getByRole('button',{name:'Create invoice'}).click();
+  await expect(page.getByText('BROWSER-DEMO-001',{exact:true})).toBeVisible();
+  await expect(page.getByText('230.00',{exact:true})).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Synthetic Operator',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Sign out'}).click();
+  await expect(page.getByRole('button',{name:'Sign in with local identity provider'})).toBeVisible();
+});
