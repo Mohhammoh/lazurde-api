@@ -21,6 +21,10 @@ services:
         value: "true"
       - key: KC_HTTP_PORT
         value: "10000"
+      - key: JAVA_OPTS_APPEND
+        value: "-Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m"
+      - key: KC_CACHE
+        value: local
 
   - type: web
     name: lazurde-einvoice-demo-backend
